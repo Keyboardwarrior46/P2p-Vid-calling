@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P2P Video Call</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="share-styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <div id="join-screen">
+            <h1>Join a Room</h1>
+            <div class="input-group">
+                <input type="text" id="room-input" placeholder="Enter Room ID">
+                <button id="join-btn">Join Call</button>
+            </div>
+            <div class="share-container">
+                <p>Share this link to connect other devices:</p>
+                <div class="link-box">
+                    <span id="share-link">Loading link...</span>
+                    <button id="copy-btn" title="Copy Link">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="video-screen" class="hidden">
+            <div class="video-container">
+                <video id="remote-video" autoplay playsinline></video>
+                <video id="local-video" autoplay playsinline muted></video>
+                <div class="status-overlay" id="status-msg">Waiting for peer...</div>
+            </div>
+            
+            <div class="controls">
+                <button id="mic-btn" class="control-btn active">
+                    <i class="fa-solid fa-microphone"></i>
+                </button>
+                <button id="camera-btn" class="control-btn active">
+                    <i class="fa-solid fa-video"></i>
+                </button>
+                <button id="leave-btn" class="control-btn leave">
+                    <i class="fa-solid fa-phone-slash"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
